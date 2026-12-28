@@ -7,10 +7,13 @@ export async function GET() {
   try {
     await connectDB();
     const products = await Product.find().sort({ createdAt: -1 });
-    return NextResponse.json({
-      success: true,
-      products,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        products,
+      },
+      { status: 200 },
+    );
   } catch (error) {
     console.error("GET products error: ", error);
     return NextResponse.json(

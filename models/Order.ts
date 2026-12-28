@@ -10,7 +10,6 @@ const OrderSchema = new Schema(
     ],
     subtotal: Number,
     total: Number,
-    createdAt: Date,
   },
   { timestamps: true },
 );

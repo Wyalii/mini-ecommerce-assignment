@@ -35,10 +35,13 @@ export async function GET(request: Request, { params }: Context) {
       );
     }
 
-    return NextResponse.json({
-      success: true,
-      product,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        product,
+      },
+      { status: 200 },
+    );
   } catch (error) {
     console.error(error);
     return NextResponse.json(

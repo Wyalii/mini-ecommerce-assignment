@@ -3,7 +3,7 @@ import connectDB from "@/lib/database";
 import Order from "@/models/Order";
 import mongoose from "mongoose";
 import Product from "@/models/Product";
-
+import { calculateSubtotal } from "@/lib/cart";
 interface OrderItemInput {
   productId: string;
   quantity: number;
@@ -13,6 +13,7 @@ interface OrderRequest {
   items: OrderItemInput[];
 }
 
+// GET
 export async function GET() {
   try {
     await connectDB();
@@ -33,6 +34,7 @@ export async function GET() {
   }
 }
 
+// POST
 export async function POST(req: NextRequest) {
   try {
     await connectDB();
@@ -91,11 +93,7 @@ export async function POST(req: NextRequest) {
       };
     });
 
-    let subtotal = 0;
-    for (const item of orderItems) {
-      subtotal += item.price * item.quantity;
-    }
-
+    let subtotal = calculateSubtotal(orderItems);
     const order = await Order.create({
       items: orderItems,
       subtotal,
