@@ -127,6 +127,8 @@ npm run start
 
 The application uses MongoDB with Mongoose for database management.
 
+Initial Data: The application requires product documents to be present in the MongoDB database to display the product catalog. The database should be populated with sample products matching the Product schema before running the application.
+
 The database contains:
 
 - **Products:** Product information, including name, description, price, and image URL.
