@@ -1,36 +1,135 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+## A Personal Note
 
-## Getting Started
+It's been quite a while since I last worked on web development. I may not have approached everything perfectly, but I did my best to put together a functional application and revisit concepts I hadn't used in some time.
 
-First, run the development server:
+I appreciate your time reviewing this project, and I hope you'll consider the effort behind it as well as the final result. Thank you for taking a look!
+
+# Mini E-commerce Checkout
+
+A mini e-commerce application built with Next.js, TypeScript, React, Tailwind CSS, and MongoDB. Users can browse products, manage their shopping cart, and place orders.
+
+## Features
+
+- Browse available products.
+- Add products to the shopping cart.
+- Remove products from the cart.
+- Increase or decrease product quantities.
+- Calculate cart subtotal and total.
+- Place orders.
+- Store orders and order items in MongoDB.
+
+## Technologies Used
+
+- Next.js (App Router)
+- React
+- TypeScript
+- Tailwind CSS
+- MongoDB
+- Mongoose
+- Vitest
+
+## Prerequisites
+
+Before running the project, make sure you have:
+
+- Node.js installed.
+- npm installed.
+- A MongoDB database (local MongoDB or MongoDB Atlas).
+
+## Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Wyalii/mini-ecommerce-assignment.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd mini-ecommerce
+```
+
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+## Environment Variables
+
+Create a `.env.local` file in the root directory and configure your MongoDB connection:
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+```
+
+Replace the value with your actual MongoDB connection string.
+
+Do not commit `.env.local` or expose your database credentials.
+
+## Running Locally
+
+Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Running Tests
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Run the tests in watch mode:
 
-## Learn More
+```bash
+npm test
+```
 
-To learn more about Next.js, take a look at the following resources:
+Run all tests once:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+npm run test:run
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Building for Production
 
-## Deploy on Vercel
+Create a production build:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Start the production server:
+
+```bash
+npm run start
+```
+
+## API Endpoints
+
+### Products
+
+| Method | Endpoint            | Description         |
+| ------ | ------------------- | ------------------- |
+| GET    | `/api/products`     | Get all products    |
+| GET    | `/api/products/:id` | Get a product by ID |
+
+### Orders
+
+| Method | Endpoint          | Description        |
+| ------ | ----------------- | ------------------ |
+| GET    | `/api/orders`     | Get all orders     |
+| POST   | `/api/orders`     | Create a new order |
+| GET    | `/api/orders/:id` | Get an order by ID |
+
+## Database
+
+The application uses MongoDB with Mongoose for database management.
+
+The database contains:
+
+- **Products:** Product information, including name, description, price, and image URL.
+- **Orders:** Order information, including purchased products, quantities, prices, and totals.
+
+Mongoose schemas define the database structure. No separate migration system is currently used.
