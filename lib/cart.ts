@@ -1,6 +1,4 @@
-import { getTraceItems } from "next/dist/next-devtools/dev-overlay/components/request-insights/trace-viewer";
-
-type CartItem = {
+export type CartItem = {
   price: number;
   quantity: number;
 };
