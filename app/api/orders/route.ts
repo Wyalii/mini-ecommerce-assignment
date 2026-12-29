@@ -18,10 +18,13 @@ export async function GET() {
   try {
     await connectDB();
     const orders = await Order.find().sort({ createdAt: -1 });
-    return NextResponse.json({
-      success: true,
-      orders,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        orders,
+      },
+      { status: 200 },
+    );
   } catch (error) {
     console.error("GET orders error: ", error);
     return NextResponse.json(
@@ -67,7 +70,7 @@ export async function POST(req: NextRequest) {
     if (hasInvalidQuantity) {
       return NextResponse.json(
         { message: "One or more products have invalid quantity" },
-        { status: 404 },
+        { status: 400 },
       );
     }
     const productIds = items.map((item) => item.productId);
